@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* Identidad visual SportPlanning */
+@theme {
+    --font-sans: var(--font-body), ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+    --font-display: var(--font-heading), 'Arial Narrow', ui-sans-serif, sans-serif;
+
+    /* Azul oscuro (principal) */
+    --color-navy-50: #eef3fb;
+    --color-navy-100: #d6e1f3;
+    --color-navy-600: #1a3561;
+    --color-navy-700: #132849;
+    --color-navy-800: #0d1d37;
+    --color-navy-900: #08142a;
+    --color-navy-950: #050c1b;
+
+    /* Azul eléctrico (secundario / acción) */
+    --color-volt-50: #eaf1ff;
+    --color-volt-100: #d3e2ff;
+    --color-volt-300: #7fa9ff;
+    --color-volt-400: #4f87ff;
+    --color-volt-500: #1f63ff;
+    --color-volt-600: #0f4ee6;
+    --color-volt-700: #0b3eb8;
+
+    /* Cancha: acento para estados positivos */
+    --color-court-500: #16a34a;
+}
+
+@layer base {
+    body {
+        @apply bg-slate-50 font-sans text-slate-800 antialiased;
+    }
+
+    h1, h2, h3 {
+        font-family: var(--font-display);
+        letter-spacing: 0.01em;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+/* Componentes reutilizables (en Tailwind 4 se definen con @utility para poder combinarlos) */
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition
+        focus:outline-none focus-visible:ring-2 focus-visible:ring-volt-400 focus-visible:ring-offset-2
+        disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary { @apply btn bg-volt-500 text-white hover:bg-volt-600; }
+@utility btn-dark { @apply btn bg-navy-800 text-white hover:bg-navy-700; }
+@utility btn-ghost { @apply btn bg-white text-navy-800 ring-1 ring-slate-300 hover:bg-slate-100; }
+@utility btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+
+@utility field-label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+@utility field-input {
+    @apply block w-full rounded-lg border-0 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm ring-1 ring-slate-300
+        placeholder:text-slate-400 focus:ring-2 focus:ring-volt-500 focus:outline-none;
+}
+@utility field-input-error { @apply ring-red-500 focus:ring-red-500; }
+@utility field-error { @apply mt-1.5 text-sm text-red-600; }
+
+@utility card { @apply rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200; }
+
+@utility badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+
+/* Franjas diagonales tipo "línea de cancha" para fondos oscuros */
+.court-lines {
+    background-image:
+        linear-gradient(115deg, transparent 0 46%, rgb(31 99 255 / 0.18) 46% 47%, transparent 47% 100%),
+        linear-gradient(115deg, transparent 0 62%, rgb(255 255 255 / 0.05) 62% 62.6%, transparent 62.6% 100%),
+        radial-gradient(circle at 85% 20%, rgb(31 99 255 / 0.25), transparent 45%);
+}
